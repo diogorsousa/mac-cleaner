@@ -1,3 +1,7 @@
+/**
+ * Context-isolated preload bridge exposing a minimal, typed `window.api` surface
+ * to the renderer process without enabling Node integration.
+ */
 import { contextBridge, ipcRenderer } from 'electron'
 import type { ScannedApp, LibraryEntry, LibraryCategory } from '../main/appsScanner'
 import type { LeftoverGroup } from '../main/leftoversScanner'

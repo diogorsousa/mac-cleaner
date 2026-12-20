@@ -1,3 +1,10 @@
+/**
+ * Discovers installed user/global macOS `.app` bundles (excluding `/System/`)
+ * and maps each app to its associated support folders in `~/Library` and `~/.<app>`.
+ *
+ * Icons are converted from `.icns` via `/usr/bin/sips` in an isolated subprocess
+ * to avoid AppKit main-thread crashes caused by concurrent `app.getFileIcon()` calls.
+ */
 import { execFile } from 'child_process'
 import crypto from 'crypto'
 import fs from 'fs/promises'
@@ -181,6 +188,7 @@ function compactToken(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]/g, '')
 }
 
+/** Runs an async worker over `items` with at most `limit` operations in flight. */
 export async function mapWithConcurrency<T, R>(
   items: T[],
   limit: number,
@@ -210,6 +218,7 @@ interface RawPlistInfo {
   CFBundleIconName?: string
 }
 
+/** Extracts display name, bundle identifier, version, and icon filename from Info.plist. */
 export async function readAppInfo(appPath: string): Promise<{
   name: string
   bundleId: string | null
@@ -262,6 +271,7 @@ async function resolveIcnsPath(appPath: string, iconFile: string | null): Promis
   return null
 }
 
+/** Converts a bundle `.icns` icon into a 64x64 PNG data URL using macOS `sips`. */
 async function getAppIconDataUrl(appPath: string, iconFile: string | null): Promise<string | null> {
   const icnsPath = await resolveIcnsPath(appPath, iconFile)
   if (!icnsPath) return null
@@ -282,6 +292,7 @@ async function getAppIconDataUrl(appPath: string, iconFile: string | null): Prom
   }
 }
 
+/** Computes disk usage in bytes via `du -sk`, falling back to `lstat` for single files. */
 export async function getPathSizeBytes(targetPath: string): Promise<number> {
   try {
     const { stdout } = await execFileAsync('du', ['-sk', targetPath], {
@@ -563,6 +574,7 @@ export async function scanApplications(): Promise<ScannedApp[]> {
   return scanned.sort((a, b) => b.totalSizeBytes - a.totalSizeBytes)
 }
 
+/** Allowlist check before revealing/opening an app or Library path in Finder. */
 export function isAllowedRevealPath(targetPath: string): boolean {
   if (typeof targetPath !== 'string' || !targetPath) return false
   const resolved = path.resolve(targetPath)
@@ -589,6 +601,7 @@ export function isAllowedRevealPath(targetPath: string): boolean {
   )
 }
 
+/** Strict allowlist check ensuring root/system folders can never be deleted. */
 export function isAllowedDeletePath(targetPath: string): boolean {
   if (typeof targetPath !== 'string' || !targetPath) return false
   const resolved = path.resolve(targetPath)

@@ -1,3 +1,10 @@
+/**
+ * Scans 8 macOS system junk categories: user caches, purgeable space, system caches,
+ * system logs, browser caches, user logs, screenshots/screen recordings, and Downloads.
+ *
+ * System-managed entries (purgeable space, `/Library/Caches`, `/Library/Logs`) are
+ * marked `deletable: false` so users can inspect them safely without root privileges.
+ */
 import { execFile } from 'child_process'
 import fs from 'fs/promises'
 import os from 'os'
@@ -294,6 +301,7 @@ export async function scanSystemJunk(): Promise<JunkCategoryGroup[]> {
   return groups.sort((a, b) => b.totalSizeBytes - a.totalSizeBytes)
 }
 
+/** Allowlist check restricting junk deletion to user caches/logs, Downloads, and screenshots. */
 export function isAllowedJunkPath(targetPath: string): boolean {
   if (typeof targetPath !== 'string' || !targetPath) return false
   const resolved = path.resolve(targetPath)

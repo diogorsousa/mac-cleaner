@@ -1,3 +1,10 @@
+/**
+ * Main Electron process for Mac Cleaner.
+ *
+ * Configures a native macOS window (hiddenInset titlebar + sidebar vibrancy),
+ * builds the platform menu bar, and registers sandboxed IPC handlers for
+ * scanning, revealing/opening paths in Finder, and safely removing items.
+ */
 import { app, shell, BrowserWindow, ipcMain, Menu, nativeTheme, dialog } from 'electron'
 import path, { join } from 'path'
 import fs from 'fs/promises'
@@ -10,6 +17,7 @@ import { scanFullDisk } from './diskScanner'
 
 const isMac = process.platform === 'darwin'
 
+/** Returns basic OS/hardware metadata and current macOS dark-mode state. */
 function getSystemInfo() {
   return {
     platform: process.platform,
@@ -23,6 +31,7 @@ function getSystemInfo() {
   }
 }
 
+/** Builds the native macOS application menu (File, Edit, View, Window). */
 function createMenu(): void {
   const template: Electron.MenuItemConstructorOptions[] = [
     ...(isMac
@@ -52,6 +61,7 @@ function createMenu(): void {
   Menu.setApplicationMenu(Menu.buildFromTemplate(template))
 }
 
+/** Creates the main BrowserWindow with native macOS vibrancy and strict security defaults. */
 function createWindow(): BrowserWindow {
   const mainWindow = new BrowserWindow({
     width: 1040,

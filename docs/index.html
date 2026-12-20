@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mac Cleaner — Native-feeling macOS disk &amp; app cleaner</title>
+    <meta
+      name="description"
+      content="A lightweight, open-source macOS disk & app cleaner with a native look, leftover detection, system junk cleanup, large files scanner, and an interactive full-disk treemap."
+    />
+    <link rel="icon" type="image/png" href="assets/icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="#">
+          <img src="assets/icon.png" alt="Mac Cleaner icon" width="28" height="28" />
+          <span>Mac Cleaner</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a href="#safety">Safety</a>
+          <a href="#install">Install</a>
+          <a
+            class="nav-github"
+            href="https://github.com/diogorsousa/mac-cleaner"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-icon-wrap">
+          <img src="assets/icon.png" alt="Mac Cleaner" class="hero-icon" width="112" height="112" />
+        </div>
+
+        <div class="pill">Open Source · Apple Silicon · Electron 36</div>
+
+        <h1>Keep your Mac lean.<br />With zero clutter.</h1>
+        <p class="hero-subtitle">
+          A clean, native-feeling macOS utility to inspect system junk, uninstall apps and their
+          <code>~/Library</code> data independently, catch leftovers, and explore your disk with an
+          instant treemap.
+        </p>
+
+        <div class="hero-actions">
+          <a
+            class="btn btn-primary"
+            href="https://github.com/diogorsousa/mac-cleaner/releases"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Download for macOS (.dmg)
+          </a>
+          <a
+            class="btn btn-secondary"
+            href="https://github.com/diogorsousa/mac-cleaner"
+            target="_blank"
+            rel="noreferrer"
+          >
+            View Source on GitHub
+          </a>
+        </div>
+
+        <!-- Stylized native macOS window preview -->
+        <div class="window-frame" aria-hidden="true">
+          <div class="window-sidebar">
+            <div class="traffic-lights">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <div class="mock-group">Limpeza</div>
+            <div class="mock-item active">Visão Geral</div>
+            <div class="mock-item">Lixo do Sistema <span class="mock-badge">8.7 GB</span></div>
+            <div class="mock-group">Armazenamento</div>
+            <div class="mock-item">Analisar</div>
+            <div class="mock-item">Aplicações <span class="mock-badge">42</span></div>
+            <div class="mock-item">Restos <span class="mock-badge">6</span></div>
+            <div class="mock-item">Arquivos Grandes <span class="mock-badge">19</span></div>
+          </div>
+
+          <div class="window-main">
+            <div class="window-toolbar">
+              <span>Visão Geral</span>
+              <span class="mock-btn">Reanalisar</span>
+            </div>
+
+            <div class="window-body">
+              <div class="mock-grid">
+                <div class="mock-card">
+                  <div class="mock-card-label">Lixo do Sistema</div>
+                  <div class="mock-card-val">8,76 GB</div>
+                </div>
+                <div class="mock-card">
+                  <div class="mock-card-label">Aplicações</div>
+                  <div class="mock-card-val">24,3 GB</div>
+                  <div class="mock-card-sub">42 aplicações</div>
+                </div>
+                <div class="mock-card">
+                  <div class="mock-card-label">Restos</div>
+                  <div class="mock-card-val">184 MB</div>
+                  <div class="mock-card-sub">6 restos</div>
+                </div>
+                <div class="mock-card">
+                  <div class="mock-card-label">Arquivos Grandes</div>
+                  <div class="mock-card-val">11,2 GB</div>
+                  <div class="mock-card-sub">19 ficheiros</div>
+                </div>
+              </div>
+
+              <div class="mock-treemap">
+                <span style="width: 44%; background: #0a84ff">Users</span>
+                <span style="width: 24%; background: #30b0c7">Applications</span>
+                <span style="width: 17%; background: #34c759">Library</span>
+                <span style="width: 15%; background: #5e5ce6">opt</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="section-head">
+          <h2>Everything you need to reclaim space</h2>
+          <p>Focused, fast, and built to respect macOS conventions.</p>
+        </div>
+
+        <div class="bento">
+          <article class="feature-card">
+            <div class="feature-icon blue">✦</div>
+            <h3>System Junk</h3>
+            <p>
+              Scans user caches, browser caches, logs, Downloads, screenshots &amp; screen
+              recordings, plus read-only visibility into Purgeable Space and system caches.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon cyan">⌘</div>
+            <h3>Apps &amp; Library</h3>
+            <p>
+              Discovers apps recursively (including Chrome Apps and subfolders), renders native
+              icons, and maps support folders in <code>~/Library</code> and <code>~/.&lt;app&gt;</code>.
+              Remove app and data independently.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon orange">?</div>
+            <h3>Leftover Detection</h3>
+            <p>
+              Cross-references <code>~/Library</code> against Spotlight (<code>mdfind</code>) to
+              surface orphaned app files while skipping Apple system items and shared updaters.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon green">▤</div>
+            <h3>Large Files by Type</h3>
+            <p>
+              Instantly categorizes heavy files into Videos, Images, Audio, Archives, Installers,
+              Documents, and Other with configurable minimum size thresholds.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon purple">▦</div>
+            <h3>Full-Disk Treemap</h3>
+            <p>
+              Single-pass streaming scan with a live progress bar that pre-indexes your disk for
+              instant drill-down navigation and breadcrumb exploration.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon gray">◐</div>
+            <h3>Native Look &amp; Feel</h3>
+            <p>
+              Translucent sidebar vibrancy, <code>hiddenInset</code> titlebar, contextual selection
+              toolbar, SF Pro typography, and automatic Light / Dark mode.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="safety" class="section">
+        <div class="safety-panel">
+          <div>
+            <h2>Safe by default.</h2>
+            <p>
+              Every action is designed to prevent accidental data loss. Mac Cleaner never deletes
+              silently and never runs with elevated root privileges.
+            </p>
+          </div>
+          <ul class="safety-list">
+            <li>Moves selected items to the <strong>macOS Trash</strong> by default</li>
+            <li>Native confirmation dialog before every removal</li>
+            <li>Strict main-process path allowlists (never touches <code>/System</code> or <code>.ssh</code>)</li>
+            <li>Context-isolated renderer with strict Content Security Policy</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="install" class="section install-section">
+        <h2>Build it locally in seconds</h2>
+        <p class="install-sub">Requires Node.js and macOS.</p>
+        <pre class="code-block"><code>git clone https://github.com/diogorsousa/mac-cleaner.git
+cd mac-cleaner
+npm install
+npm run dev          # run in dev mode
+npm run package:mac  # build dist/Mac Cleaner-0.1.0-arm64.dmg</code></pre>
+        <p class="install-note">
+          Local <code>.dmg</code> builds are unsigned. On first launch, right-click the app and
+          choose <strong>Open</strong> to bypass Gatekeeper.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>MIT License · Mac Cleaner</span>
+        <a href="https://github.com/diogorsousa/mac-cleaner" target="_blank" rel="noreferrer">
+          github.com/diogorsousa/mac-cleaner
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,3 +1,10 @@
+/**
+ * Detects orphaned `~/Library` entries left behind by uninstalled apps.
+ *
+ * Uses Spotlight (`mdfind`) alongside standard app directories to build a comprehensive
+ * index of installed bundles (excluding `~/.Trash`, `/Volumes/`, and `/tmp`), and skips
+ * Apple system identifiers plus shared vendor infrastructure (updaters, crash reporters).
+ */
 import { execFile } from 'child_process'
 import fs from 'fs/promises'
 import os from 'os'
@@ -230,6 +237,7 @@ async function collectInstalledAppIdentifiers(): Promise<{
   return { bundleIds: Array.from(bundleIdSet), vendorTokens, names }
 }
 
+/** Scans standard `~/Library` categories and groups orphaned entries by normalized bundle ID. */
 export async function scanLeftovers(): Promise<LeftoverGroup[]> {
   const libraryRoot = path.join(os.homedir(), 'Library')
   const { bundleIds, vendorTokens, names } = await collectInstalledAppIdentifiers()

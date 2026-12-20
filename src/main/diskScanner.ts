@@ -1,3 +1,9 @@
+/**
+ * Streaming full-disk analyzer that indexes directory sizes across `/` in one pass.
+ *
+ * Emits incremental progress events over IPC and skips `/System` and pseudo-filesystems
+ * so APFS firmlinks do not double-count `/Users` or slow down the scan.
+ */
 import { spawn } from 'child_process'
 import fs from 'fs/promises'
 import os from 'os'
@@ -80,6 +86,7 @@ function runDuStream(
   })
 }
 
+/** Scans all editable root directories under `/` and returns a pre-indexed tree for instant navigation. */
 export async function scanFullDisk(
   onProgress?: (progress: DiskProgress) => void
 ): Promise<FullDiskScanResult> {

@@ -1,3 +1,9 @@
+/**
+ * Scans the user's home directory for files above a configurable size threshold
+ * and groups them by category (Videos, Images, Audio, Archives, Installers, Documents, Other).
+ *
+ * Skips `~/Library`, hidden system/toolchain directories, symlinks, and package bundles.
+ */
 import fs from 'fs/promises'
 import os from 'os'
 import path from 'path'
@@ -228,6 +234,7 @@ export async function scanLargeFiles(
     .sort((a, b) => b.totalSizeBytes - a.totalSizeBytes)
 }
 
+/** Restricts large-file reveal/delete operations to non-hidden user folders outside `~/Library`. */
 export function isAllowedLargeFilePath(targetPath: string): boolean {
   if (typeof targetPath !== 'string' || !targetPath) return false
   const resolved = path.resolve(targetPath)
