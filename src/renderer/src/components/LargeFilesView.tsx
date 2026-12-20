@@ -22,21 +22,21 @@ import { formatBytes } from './AppsView'
 type SortMode = 'size' | 'name'
 
 const MIN_SIZE_OPTIONS = [
-  { label: 'Mín. 50 MB', value: 50 * 1024 * 1024 },
-  { label: 'Mín. 100 MB', value: 100 * 1024 * 1024 },
-  { label: 'Mín. 250 MB', value: 250 * 1024 * 1024 },
-  { label: 'Mín. 500 MB', value: 500 * 1024 * 1024 },
-  { label: 'Mín. 1 GB', value: 1024 * 1024 * 1024 }
+  { label: 'Min 50 MB', value: 50 * 1024 * 1024 },
+  { label: 'Min 100 MB', value: 100 * 1024 * 1024 },
+  { label: 'Min 250 MB', value: 250 * 1024 * 1024 },
+  { label: 'Min 500 MB', value: 500 * 1024 * 1024 },
+  { label: 'Min 1 GB', value: 1024 * 1024 * 1024 }
 ]
 
 const TYPE_ICON: Record<LargeFileType, typeof File> = {
-  Vídeos: FileVideo,
-  Imagens: FileImage,
-  Áudio: FileAudio,
-  Arquivos: FileArchive,
-  Instaladores: Disc,
-  Documentos: FileText,
-  Outros: File
+  Videos: FileVideo,
+  Images: FileImage,
+  Audio: FileAudio,
+  Archives: FileArchive,
+  Installers: Disc,
+  Documents: FileText,
+  Other: File
 }
 
 interface LargeFilesViewProps {
@@ -125,9 +125,9 @@ export default function LargeFilesView({
         <div className="empty-state-icon">
           <Loader2 size={22} className="spin" />
         </div>
-        <div className="empty-state-title">A procurar ficheiros grandes…</div>
+        <div className="empty-state-title">Scanning for large files…</div>
         <div className="empty-state-desc">
-          A analisar a pasta pessoal e a agrupar os ficheiros encontrados por tipo.
+          Analyzing your home folder and grouping matching files by type.
         </div>
       </div>
     )
@@ -139,10 +139,10 @@ export default function LargeFilesView({
         <div className="empty-state-icon">
           <HardDrive size={22} />
         </div>
-        <div className="empty-state-title">Não foi possível concluir a análise</div>
+        <div className="empty-state-title">Could not complete the scan</div>
         <div className="empty-state-desc">{error}</div>
         <button type="button" className="btn btn-primary" onClick={() => onScan()}>
-          Tentar novamente
+          Try Again
         </button>
       </div>
     )
@@ -154,14 +154,14 @@ export default function LargeFilesView({
         <div className="empty-state-icon">
           <HardDrive size={22} />
         </div>
-        <div className="empty-state-title">Encontrar ficheiros grandes</div>
+        <div className="empty-state-title">Find large files</div>
         <div className="empty-state-desc">
-          Procura ficheiros pesados na sua pasta pessoal e organiza-os por tipo (Vídeos, Imagens,
-          Arquivos, Instaladores, Documentos, Áudio e Outros).
+          Searches your home directory for heavy files and organizes them by type (Videos, Images,
+          Archives, Installers, Documents, Audio, and Other).
         </div>
         <button type="button" className="btn btn-primary" onClick={() => onScan()}>
           <ScanSearch size={14} strokeWidth={2} />
-          Analisar Ficheiros Grandes
+          Scan Large Files
         </button>
       </div>
     )
@@ -180,13 +180,13 @@ export default function LargeFilesView({
         <div className="controls-left">
           {sortedGroups.length > 0 && (
             <button type="button" className="btn" onClick={toggleAll}>
-              {allSelected ? 'Desmarcar Todos' : 'Selecionar Todos'}
+              {allSelected ? 'Deselect All' : 'Select All'}
             </button>
           )}
           <select
             className="macos-select"
             value={minSizeBytes}
-            aria-label="Tamanho mínimo"
+            aria-label="Minimum file size"
             onChange={(e) => {
               const nextSize = Number(e.target.value)
               onMinSizeChange(nextSize)
@@ -205,11 +205,11 @@ export default function LargeFilesView({
           <select
             className="macos-select"
             value={sortMode}
-            aria-label="Ordenar ficheiros grandes"
+            aria-label="Sort large files"
             onChange={(e) => setSortMode(e.target.value as SortMode)}
           >
-            <option value="size">Ordenar por Tamanho</option>
-            <option value="name">Ordenar por Nome</option>
+            <option value="size">Sort by Size</option>
+            <option value="name">Sort by Name</option>
           </select>
         </label>
       </div>
@@ -217,7 +217,7 @@ export default function LargeFilesView({
       <div className="grouped-list">
         {sortedGroups.length === 0 ? (
           <div className="list-empty">
-            Nenhum ficheiro encontrado acima de {formatBytes(minSizeBytes)}.
+            No files found larger than {formatBytes(minSizeBytes)}.
           </div>
         ) : (
           sortedGroups.map((group) => {
@@ -234,7 +234,7 @@ export default function LargeFilesView({
                   <label
                     className="checkbox-wrap"
                     onClick={(e) => e.stopPropagation()}
-                    aria-label={`Selecionar ${group.type}`}
+                    aria-label={`Select ${group.type}`}
                   >
                     <input
                       type="checkbox"
@@ -260,7 +260,7 @@ export default function LargeFilesView({
                         <div className="app-row-title">{group.type}</div>
                         <div className="app-row-sub">
                           {group.files.length}{' '}
-                          {group.files.length === 1 ? 'ficheiro' : 'ficheiros'}
+                          {group.files.length === 1 ? 'file' : 'files'}
                         </div>
                       </div>
                     </div>
@@ -283,7 +283,7 @@ export default function LargeFilesView({
                             type="checkbox"
                             className="macos-checkbox"
                             checked={selectedPaths.has(file.path)}
-                            aria-label={`Selecionar ${file.name}`}
+                            aria-label={`Select ${file.name}`}
                             onChange={() => toggleFile(file.path)}
                           />
                           <Icon size={13} className="detail-icon" />
@@ -299,7 +299,7 @@ export default function LargeFilesView({
                           <button
                             type="button"
                             className="icon-btn"
-                            title="Mostrar no Finder"
+                            title="Reveal in Finder"
                             onClick={() => window.api.showInFolder(file.path)}
                           >
                             <FolderOpen size={13} />

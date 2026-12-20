@@ -109,10 +109,10 @@ export default function AppsView({
         <div className="empty-state-icon">
           <Loader2 size={22} className="spin" />
         </div>
-        <div className="empty-state-title">A analisar aplicações e ~/Library…</div>
+        <div className="empty-state-title">Scanning applications and ~/Library…</div>
         <div className="empty-state-desc">
-          A ler metadados de /Applications, ~/Applications e a calcular o tamanho das pastas
-          associadas em ~/Library.
+          Reading metadata from your app folders and calculating the size of associated support
+          directories in ~/Library.
         </div>
       </div>
     )
@@ -124,10 +124,10 @@ export default function AppsView({
         <div className="empty-state-icon">
           <AppWindow size={22} />
         </div>
-        <div className="empty-state-title">Não foi possível concluir a análise</div>
+        <div className="empty-state-title">Could not complete the scan</div>
         <div className="empty-state-desc">{error}</div>
         <button type="button" className="btn btn-primary" onClick={onScan}>
-          Tentar novamente
+          Try Again
         </button>
       </div>
     )
@@ -139,15 +139,14 @@ export default function AppsView({
         <div className="empty-state-icon">
           <ScanSearch size={22} />
         </div>
-        <div className="empty-state-title">Analisar aplicações instaladas</div>
+        <div className="empty-state-title">Scan installed applications</div>
         <div className="empty-state-desc">
-          Inspeciona <code>/Applications</code> e <code>~/Applications</code> e mapeia as pastas
-          respetivas em <code>~/Library</code> (Application Support, Caches, Preferences,
-          Containers, Logs e mais).
+          Inspects <code>/Applications</code>, <code>~/Applications</code>, and user folders, then
+          maps associated support files in <code>~/Library</code>.
         </div>
         <button type="button" className="btn btn-primary" onClick={onScan}>
           <ScanSearch size={14} strokeWidth={2} />
-          Analisar Aplicações
+          Scan Applications
         </button>
       </div>
     )
@@ -168,7 +167,7 @@ export default function AppsView({
           <input
             type="text"
             className="search-input"
-            placeholder="Filtrar por nome, bundle ID ou pasta…"
+            placeholder="Filter by name, bundle ID, or folder…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -177,18 +176,18 @@ export default function AppsView({
           <select
             className="macos-select"
             value={sortMode}
-            aria-label="Ordenar aplicações"
+            aria-label="Sort applications"
             onChange={(e) => setSortMode(e.target.value as 'size' | 'name')}
           >
-            <option value="size">Ordenar por Tamanho</option>
-            <option value="name">Ordenar por Nome</option>
+            <option value="size">Sort by Size</option>
+            <option value="name">Sort by Name</option>
           </select>
         </label>
       </div>
 
       <div className="grouped-list">
         {filteredApps.length === 0 ? (
-          <div className="list-empty">Nenhuma aplicação corresponde ao filtro.</div>
+          <div className="list-empty">No applications match your filter.</div>
         ) : (
           filteredApps.map((app) => {
             const isExpanded = expandedPath === app.path
@@ -208,7 +207,7 @@ export default function AppsView({
                   <label
                     className="checkbox-wrap"
                     onClick={(e) => e.stopPropagation()}
-                    aria-label={`Selecionar ${app.name}`}
+                    aria-label={`Select ${app.name}`}
                   >
                     <input
                       type="checkbox"
@@ -266,12 +265,12 @@ export default function AppsView({
                           className="macos-checkbox"
                           checked={appSelected}
                           disabled={!hasApp}
-                          aria-label={`Selecionar aplicação ${app.name}`}
+                          aria-label={`Select ${app.name} app`}
                           onChange={() => toggleTarget({ kind: 'app', appPath: app.path })}
                         />
                         <AppWindow size={13} className="detail-icon" />
-                        <span className="detail-category">Aplicação</span>
-                        {!hasApp && <span className="badge badge-category">Removida</span>}
+                        <span className="detail-category">Application</span>
+                        {!hasApp && <span className="badge badge-category">Removed</span>}
                       </div>
                       <div className="detail-row-right">
                         <span className="detail-size">{formatBytes(app.appSizeBytes)}</span>
@@ -279,7 +278,7 @@ export default function AppsView({
                           <button
                             type="button"
                             className="icon-btn"
-                            title="Mostrar no Finder"
+                            title="Reveal in Finder"
                             onClick={() => window.api.showInFolder(app.path)}
                           >
                             <FolderOpen size={13} />
@@ -295,13 +294,13 @@ export default function AppsView({
                           className="macos-checkbox"
                           checked={libSelected}
                           disabled={!hasLib}
-                          aria-label={`Selecionar Library de ${app.name}`}
+                          aria-label={`Select Library data for ${app.name}`}
                           onChange={() => toggleTarget({ kind: 'library', appPath: app.path })}
                         />
                         <Folder size={13} className="detail-icon" />
                         <span className="detail-category">Library</span>
                         {app.libraryEntries.length === 0 && (
-                          <span className="badge badge-category">Sem ficheiros</span>
+                          <span className="badge badge-category">No files</span>
                         )}
                       </div>
                       <div className="detail-row-right">
@@ -310,7 +309,7 @@ export default function AppsView({
                           <button
                             type="button"
                             className="icon-btn"
-                            title="Abrir pasta no Finder"
+                            title="Open folder in Finder"
                             onClick={() => {
                               const primaryDir = app.libraryEntries.find((e) => e.isDirectory)
                               window.api.openFolder(primaryDir?.path ?? app.libraryEntries[0].path)

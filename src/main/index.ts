@@ -189,20 +189,20 @@ app.whenReady().then(() => {
       }
 
       const win = BrowserWindow.fromWebContents(event.sender)
-      const actionLabel = payload.moveToTrash ? 'Mover para o Lixo' : 'Eliminar permanentemente'
+      const actionLabel = payload.moveToTrash ? 'Move to Trash' : 'Delete Permanently'
       const detail = payload.moveToTrash
-        ? `Os itens selecionados serão movidos para o Lixo do macOS e podem ser recuperados mais tarde.`
-        : `Esta ação não pode ser desfeita. Os itens selecionados serão apagados definitivamente do disco.`
+        ? 'The selected items will be moved to the macOS Trash and can be restored later.'
+        : 'This action cannot be undone. The selected items will be permanently removed from disk.'
 
       const confirmOptions: Electron.MessageBoxOptions = {
         type: 'warning',
-        buttons: ['Cancelar', actionLabel],
+        buttons: ['Cancel', actionLabel],
         defaultId: 1,
         cancelId: 0,
         title: actionLabel,
         message: payload.label
           ? `${actionLabel} (${payload.label})?`
-          : `${actionLabel} ${validPaths.length} ${validPaths.length === 1 ? 'item' : 'itens'}?`,
+          : `${actionLabel} ${validPaths.length} ${validPaths.length === 1 ? 'item' : 'items'}?`,
         detail
       }
 

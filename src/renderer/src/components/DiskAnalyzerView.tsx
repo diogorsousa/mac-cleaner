@@ -170,7 +170,7 @@ export default function DiskAnalyzerView({
         <div className="disk-progress-header">
           <div className="disk-progress-title">
             <Loader2 size={16} className="spin detail-icon" />
-            <span>A analisar disco completo…</span>
+            <span>Scanning entire disk…</span>
           </div>
           <span className="disk-progress-percent">{pct}%</span>
         </div>
@@ -185,8 +185,8 @@ export default function DiskAnalyzerView({
           </span>
           {progress && (
             <span className="disk-progress-counts">
-              {progress.completedRoots}/{progress.totalRoots} raízes ·{' '}
-              {progress.scannedDirs.toLocaleString('pt-PT')} pastas
+              {progress.completedRoots}/{progress.totalRoots} roots ·{' '}
+              {progress.scannedDirs.toLocaleString('en-US')} folders
             </span>
           )}
         </div>
@@ -200,10 +200,10 @@ export default function DiskAnalyzerView({
         <div className="empty-state-icon">
           <HardDrive size={22} />
         </div>
-        <div className="empty-state-title">Erro ao analisar o disco</div>
+        <div className="empty-state-title">Could not analyze the disk</div>
         <div className="empty-state-desc">{error}</div>
         <button type="button" className="btn btn-primary" onClick={onStartScan}>
-          Tentar novamente
+          Try Again
         </button>
       </div>
     )
@@ -215,14 +215,13 @@ export default function DiskAnalyzerView({
         <div className="empty-state-icon">
           <HardDrive size={22} />
         </div>
-        <div className="empty-state-title">Analisar disco completo</div>
+        <div className="empty-state-title">Analyze full disk</div>
         <div className="empty-state-desc">
-          Executa o scan completo de <code>/</code> uma única vez para navegar instantaneamente no
-          treemap.
+          Runs a single full pass over <code>/</code> so you can explore the treemap instantly.
         </div>
         <button type="button" className="btn btn-primary" onClick={onStartScan}>
           <ScanSearch size={14} strokeWidth={2} />
-          Analisar Disco
+          Analyze Disk
         </button>
       </div>
     )
@@ -238,7 +237,7 @@ export default function DiskAnalyzerView({
                 <button
                   type="button"
                   className="icon-btn"
-                  title="Subir um nível"
+                  title="Go up one level"
                   onClick={() => setCurrentPath(parentPath)}
                 >
                   <ArrowLeft size={13} />
@@ -260,7 +259,7 @@ export default function DiskAnalyzerView({
             </div>
             <span className="disk-capacity-meta">
               {formatBytes(usedBytes)} / {formatBytes(scanResult.diskTotalBytes)} ·{' '}
-              {formatBytes(scanResult.diskFreeBytes)} livres
+              {formatBytes(scanResult.diskFreeBytes)} free
             </span>
           </div>
           <div className="disk-capacity-track">
@@ -275,7 +274,7 @@ export default function DiskAnalyzerView({
       <div className="card treemap-card">
         <div className="treemap-stage" onMouseLeave={() => setHovered(null)}>
           {rects.length === 0 ? (
-            <div className="list-empty">Sem subpastas indexadas neste nível.</div>
+            <div className="list-empty">No indexed subfolders at this level.</div>
           ) : (
             rects.map((rect) => {
               const showLabel = rect.w >= 9 && rect.h >= 12
@@ -334,7 +333,7 @@ export default function DiskAnalyzerView({
               <button
                 type="button"
                 className="icon-btn"
-                title="Abrir no Finder"
+                title="Open in Finder"
                 onClick={() => window.api.openDiskPath(hovered.path)}
               >
                 <FolderOpen size={13} />
@@ -342,7 +341,7 @@ export default function DiskAnalyzerView({
             </>
           ) : (
             <span className="treemap-status-hint">
-              Passe o rato para inspecionar · Clique numa pasta para navegar instantaneamente
+              Hover to inspect · Click a folder to explore instantly
             </span>
           )}
         </div>
@@ -379,7 +378,7 @@ export default function DiskAnalyzerView({
                   <button
                     type="button"
                     className="icon-btn"
-                    title={entry.isDirectory ? 'Abrir pasta no Finder' : 'Mostrar no Finder'}
+                    title={entry.isDirectory ? 'Open folder in Finder' : 'Reveal in Finder'}
                     onClick={() => window.api.openDiskPath(entry.path)}
                   >
                     <FolderOpen size={13} />

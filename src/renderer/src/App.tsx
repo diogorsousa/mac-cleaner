@@ -44,56 +44,56 @@ interface NavItem {
 
 const MAIN_NAV: { group: string; items: NavItem[] }[] = [
   {
-    group: 'Limpeza',
+    group: 'Cleanup',
     items: [
-      { id: 'overview', label: 'Visão Geral', icon: Sparkles },
-      { id: 'junk', label: 'Lixo do Sistema', icon: Trash2 },
+      { id: 'overview', label: 'Overview', icon: Sparkles },
+      { id: 'junk', label: 'System Junk', icon: Trash2 },
       { id: 'caches', label: 'Caches', icon: Database }
     ]
   },
   {
-    group: 'Armazenamento',
+    group: 'Storage',
     items: [
-      { id: 'disk-analyzer', label: 'Analisar', icon: FolderTree },
-      { id: 'apps', label: 'Aplicações', icon: AppWindow },
-      { id: 'leftovers', label: 'Restos', icon: PackageX },
-      { id: 'large-files', label: 'Arquivos Grandes', icon: HardDrive }
+      { id: 'disk-analyzer', label: 'Analyze Disk', icon: FolderTree },
+      { id: 'apps', label: 'Applications', icon: AppWindow },
+      { id: 'leftovers', label: 'Leftovers', icon: PackageX },
+      { id: 'large-files', label: 'Large Files', icon: HardDrive }
     ]
   }
 ]
 
 const SECTION_META: Record<SectionId, { title: string; subtitle: string }> = {
   overview: {
-    title: 'Visão Geral',
-    subtitle: 'Resumo do sistema e ponto de partida para a limpeza do Mac.'
+    title: 'Overview',
+    subtitle: 'Summary of all disk and app scans.'
   },
   junk: {
-    title: 'Lixo do Sistema',
-    subtitle: 'Logs antigos, ficheiros temporários e resíduos de aplicações.'
+    title: 'System Junk',
+    subtitle: 'Caches, logs, screenshots, Downloads, and purgeable space.'
   },
   caches: {
     title: 'Caches',
-    subtitle: 'Caches de utilizador, navegadores e ferramentas de desenvolvimento.'
+    subtitle: 'User, browser, and developer caches.'
   },
   apps: {
-    title: 'Aplicações',
-    subtitle: 'Inspecione e remova aplicações juntamente com os seus ficheiros de suporte.'
+    title: 'Applications',
+    subtitle: 'Inspect and remove apps together with their support files.'
   },
   leftovers: {
-    title: 'Restos',
-    subtitle: 'Ficheiros deixados para trás por aplicações já removidas.'
+    title: 'Leftovers',
+    subtitle: 'Orphaned files left behind by previously removed apps.'
   },
   'large-files': {
-    title: 'Arquivos Grandes',
-    subtitle: 'Encontre ficheiros pesados esquecidos no disco.'
+    title: 'Large Files',
+    subtitle: 'Find heavy files stored in your home folder.'
   },
   'disk-analyzer': {
-    title: 'Analisar',
-    subtitle: 'Explore o uso de espaço no disco numa árvore navegável.'
+    title: 'Analyze Disk',
+    subtitle: 'Explore disk usage with an interactive treemap.'
   },
   settings: {
-    title: 'Configurações',
-    subtitle: 'Preferências gerais da aplicação.'
+    title: 'Settings',
+    subtitle: 'General application preferences.'
   }
 }
 
@@ -159,7 +159,7 @@ export default function App() {
       const result = await window.api.scanFullDisk()
       setDiskResult(result)
     } catch (err) {
-      setDiskError(err instanceof Error ? err.message : 'Erro desconhecido ao analisar disco.')
+      setDiskError(err instanceof Error ? err.message : 'Unknown error while analyzing disk.')
     } finally {
       setIsScanningDisk(false)
     }
@@ -198,7 +198,7 @@ export default function App() {
       setSelectedJunkPaths(new Set())
     } catch (err) {
       setJunkError(
-        err instanceof Error ? err.message : 'Erro desconhecido ao analisar lixo do sistema.'
+        err instanceof Error ? err.message : 'Unknown error while scanning system junk.'
       )
     } finally {
       setIsScanningJunk(false)
@@ -236,20 +236,20 @@ export default function App() {
       if (result.failed.length > 0) {
         setJunkFeedback({
           type: 'error',
-          message: `Removidos ${result.removedPaths.length} itens, mas ${result.failed.length} falharam.`
+          message: `Removed ${result.removedPaths.length} items, but ${result.failed.length} failed.`
         })
       } else {
         setJunkFeedback({
           type: 'success',
           message: moveToTrash
-            ? `${result.removedPaths.length} ${result.removedPaths.length === 1 ? 'item movido' : 'itens movidos'} para o Lixo.`
-            : `${result.removedPaths.length} ${result.removedPaths.length === 1 ? 'item eliminado' : 'itens eliminados'}.`
+            ? `Moved ${result.removedPaths.length} ${result.removedPaths.length === 1 ? 'item' : 'items'} to Trash.`
+            : `Deleted ${result.removedPaths.length} ${result.removedPaths.length === 1 ? 'item' : 'items'}.`
         })
       }
     } catch (err) {
       setJunkFeedback({
         type: 'error',
-        message: err instanceof Error ? err.message : 'Erro ao eliminar lixo selecionado.'
+        message: err instanceof Error ? err.message : 'Error removing selected junk.'
       })
     } finally {
       setIsDeletingJunk(false)
@@ -291,7 +291,7 @@ export default function App() {
       setSelectedLargeFilePaths(new Set())
     } catch (err) {
       setLargeFilesError(
-        err instanceof Error ? err.message : 'Erro desconhecido ao analisar ficheiros grandes.'
+        err instanceof Error ? err.message : 'Unknown error while scanning large files.'
       )
     } finally {
       setIsScanningLargeFiles(false)
@@ -330,20 +330,20 @@ export default function App() {
       if (result.failed.length > 0) {
         setLargeFilesFeedback({
           type: 'error',
-          message: `Removidos ${result.removedPaths.length} ficheiros, mas ${result.failed.length} falharam.`
+          message: `Removed ${result.removedPaths.length} files, but ${result.failed.length} failed.`
         })
       } else {
         setLargeFilesFeedback({
           type: 'success',
           message: moveToTrash
-            ? `${result.removedPaths.length} ${result.removedPaths.length === 1 ? 'ficheiro movido' : 'ficheiros movidos'} para o Lixo.`
-            : `${result.removedPaths.length} ${result.removedPaths.length === 1 ? 'ficheiro eliminado' : 'ficheiros eliminados'}.`
+            ? `Moved ${result.removedPaths.length} ${result.removedPaths.length === 1 ? 'file' : 'files'} to Trash.`
+            : `Deleted ${result.removedPaths.length} ${result.removedPaths.length === 1 ? 'file' : 'files'}.`
         })
       }
     } catch (err) {
       setLargeFilesFeedback({
         type: 'error',
-        message: err instanceof Error ? err.message : 'Erro ao eliminar ficheiros selecionados.'
+        message: err instanceof Error ? err.message : 'Error removing selected files.'
       })
     } finally {
       setIsDeletingLargeFiles(false)
@@ -377,7 +377,7 @@ export default function App() {
       setSelectedLeftoverPaths(new Set())
     } catch (err) {
       setLeftoversError(
-        err instanceof Error ? err.message : 'Erro desconhecido ao analisar restos.'
+        err instanceof Error ? err.message : 'Unknown error while scanning leftovers.'
       )
     } finally {
       setIsScanningLeftovers(false)
@@ -416,20 +416,20 @@ export default function App() {
       if (result.failed.length > 0) {
         setLeftoversFeedback({
           type: 'error',
-          message: `Removidos ${result.removedPaths.length} itens, mas ${result.failed.length} falharam (permissões ou em utilização).`
+          message: `Removed ${result.removedPaths.length} items, but ${result.failed.length} failed (permissions or in use).`
         })
       } else {
         setLeftoversFeedback({
           type: 'success',
           message: moveToTrash
-            ? `${result.removedPaths.length} ${result.removedPaths.length === 1 ? 'item movido' : 'itens movidos'} para o Lixo.`
-            : `${result.removedPaths.length} ${result.removedPaths.length === 1 ? 'item eliminado' : 'itens eliminados'}.`
+            ? `Moved ${result.removedPaths.length} ${result.removedPaths.length === 1 ? 'item' : 'items'} to Trash.`
+            : `Deleted ${result.removedPaths.length} ${result.removedPaths.length === 1 ? 'item' : 'items'}.`
         })
       }
     } catch (err) {
       setLeftoversFeedback({
         type: 'error',
-        message: err instanceof Error ? err.message : 'Erro ao eliminar restos selecionados.'
+        message: err instanceof Error ? err.message : 'Error removing selected leftovers.'
       })
     } finally {
       setIsDeletingLeftovers(false)
@@ -478,7 +478,7 @@ export default function App() {
       setSelectedApps(new Set())
       setRemovedAppPaths(new Set())
     } catch (err) {
-      setAppsError(err instanceof Error ? err.message : 'Erro desconhecido ao analisar aplicações.')
+      setAppsError(err instanceof Error ? err.message : 'Unknown error while scanning applications.')
     } finally {
       setIsScanningApps(false)
     }
@@ -532,20 +532,20 @@ export default function App() {
       if (result.failed.length > 0) {
         setAppsFeedback({
           type: 'error',
-          message: `Removidos ${result.removedPaths.length} itens, mas ${result.failed.length} falharam (permissões ou app em execução).`
+          message: `Removed ${result.removedPaths.length} items, but ${result.failed.length} failed (permissions or app is running).`
         })
       } else {
         setAppsFeedback({
           type: 'success',
           message: moveToTrash
-            ? `${result.removedPaths.length} ${result.removedPaths.length === 1 ? 'item movido' : 'itens movidos'} para o Lixo.`
-            : `${result.removedPaths.length} ${result.removedPaths.length === 1 ? 'item eliminado' : 'itens eliminados'}.`
+            ? `Moved ${result.removedPaths.length} ${result.removedPaths.length === 1 ? 'item' : 'items'} to Trash.`
+            : `Deleted ${result.removedPaths.length} ${result.removedPaths.length === 1 ? 'item' : 'items'}.`
         })
       }
     } catch (err) {
       setAppsFeedback({
         type: 'error',
-        message: err instanceof Error ? err.message : 'Erro ao eliminar itens selecionados.'
+        message: err instanceof Error ? err.message : 'Error removing selected items.'
       })
     } finally {
       setIsDeletingApps(false)
@@ -603,7 +603,7 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <aside className="sidebar" aria-label="Navegação principal">
+      <aside className="sidebar" aria-label="Main navigation">
         <div className="sidebar-drag-region" />
 
         <nav className="sidebar-nav">
@@ -658,7 +658,7 @@ export default function App() {
             onClick={() => setActive('settings')}
           >
             <Settings size={15} strokeWidth={1.9} />
-            <span>Configurações</span>
+            <span>Settings</span>
           </button>
         </div>
       </aside>
@@ -712,7 +712,7 @@ export default function App() {
               {isSelecting ? (
                 <div className="toolbar-selection-title">
                   <span className="toolbar-title">
-                    {selCount} {selCount === 1 ? 'item selecionado' : 'itens selecionados'}
+                    {selCount} {selCount === 1 ? 'item selected' : 'items selected'}
                   </span>
                   <span className="toolbar-selection-size">{formatBytes(selBytes)}</span>
                 </div>
@@ -728,7 +728,7 @@ export default function App() {
                       disabled={isDeleting}
                       onClick={clearSelection}
                     >
-                      Limpar
+                      Clear
                     </button>
                     <button
                       type="button"
@@ -742,10 +742,10 @@ export default function App() {
                         <Trash2 size={13} strokeWidth={2} />
                       )}
                       {isDeleting
-                        ? 'A remover…'
+                        ? 'Removing…'
                         : moveToTrash
-                          ? 'Mover para o Lixo'
-                          : 'Eliminar'}
+                          ? 'Move to Trash'
+                          : 'Delete'}
                     </button>
                   </>
                 ) : active === 'overview' ? (
@@ -760,7 +760,7 @@ export default function App() {
                     ) : (
                       <ScanSearch size={14} strokeWidth={2} />
                     )}
-                    {isScanningAny ? 'A analisar…' : 'Reanalisar'}
+                    {isScanningAny ? 'Scanning…' : 'Rescan'}
                   </button>
                 ) : active === 'junk' ? (
                   <button
@@ -774,7 +774,7 @@ export default function App() {
                     ) : (
                       <ScanSearch size={14} strokeWidth={2} />
                     )}
-                    {isScanningJunk ? 'A analisar…' : junkGroups ? 'Reanalisar' : 'Analisar'}
+                    {isScanningJunk ? 'Scanning…' : junkGroups ? 'Rescan' : 'Scan'}
                   </button>
                 ) : active === 'apps' ? (
                   <button
@@ -788,7 +788,7 @@ export default function App() {
                     ) : (
                       <ScanSearch size={14} strokeWidth={2} />
                     )}
-                    {isScanningApps ? 'A analisar…' : apps ? 'Reanalisar' : 'Analisar'}
+                    {isScanningApps ? 'Scanning…' : apps ? 'Rescan' : 'Scan'}
                   </button>
                 ) : active === 'leftovers' ? (
                   <button
@@ -802,7 +802,7 @@ export default function App() {
                     ) : (
                       <ScanSearch size={14} strokeWidth={2} />
                     )}
-                    {isScanningLeftovers ? 'A analisar…' : leftovers ? 'Reanalisar' : 'Analisar'}
+                    {isScanningLeftovers ? 'Scanning…' : leftovers ? 'Rescan' : 'Scan'}
                   </button>
                 ) : active === 'disk-analyzer' ? (
                   <button
@@ -816,7 +816,7 @@ export default function App() {
                     ) : (
                       <ScanSearch size={14} strokeWidth={2} />
                     )}
-                    {isScanningDisk ? 'A analisar…' : diskResult ? 'Reanalisar' : 'Analisar'}
+                    {isScanningDisk ? 'Scanning…' : diskResult ? 'Rescan' : 'Scan'}
                   </button>
                 ) : active === 'large-files' ? (
                   <button
@@ -830,13 +830,13 @@ export default function App() {
                     ) : (
                       <ScanSearch size={14} strokeWidth={2} />
                     )}
-                    {isScanningLargeFiles ? 'A analisar…' : largeFiles ? 'Reanalisar' : 'Analisar'}
+                    {isScanningLargeFiles ? 'Scanning…' : largeFiles ? 'Rescan' : 'Scan'}
                   </button>
                 ) : (
                   active !== 'settings' && (
                     <button type="button" className="btn btn-primary" disabled>
                       <ScanSearch size={14} strokeWidth={2} />
-                      Analisar
+                      Scan
                     </button>
                   )
                 )}
@@ -859,7 +859,7 @@ export default function App() {
                   </div>
                   <ChevronRight size={14} className="detail-icon" />
                 </div>
-                <div className="overview-card-label">Lixo do Sistema</div>
+                <div className="overview-card-label">System Junk</div>
                 <div className="overview-card-value">
                   {isScanningJunk ? (
                     <Loader2 size={16} className="spin detail-icon" />
@@ -882,7 +882,7 @@ export default function App() {
                   </div>
                   <ChevronRight size={14} className="detail-icon" />
                 </div>
-                <div className="overview-card-label">Aplicações</div>
+                <div className="overview-card-label">Applications</div>
                 <div className="overview-card-value">
                   {isScanningApps ? (
                     <Loader2 size={16} className="spin detail-icon" />
@@ -894,7 +894,7 @@ export default function App() {
                 </div>
                 {apps !== null && (
                   <div className="overview-card-meta">
-                    {apps.length} {apps.length === 1 ? 'aplicação' : 'aplicações'}
+                    {apps.length} {apps.length === 1 ? 'app' : 'apps'}
                   </div>
                 )}
               </button>
@@ -910,7 +910,7 @@ export default function App() {
                   </div>
                   <ChevronRight size={14} className="detail-icon" />
                 </div>
-                <div className="overview-card-label">Restos</div>
+                <div className="overview-card-label">Leftovers</div>
                 <div className="overview-card-value">
                   {isScanningLeftovers ? (
                     <Loader2 size={16} className="spin detail-icon" />
@@ -922,7 +922,7 @@ export default function App() {
                 </div>
                 {leftovers !== null && (
                   <div className="overview-card-meta">
-                    {leftovers.length} {leftovers.length === 1 ? 'resto' : 'restos'}
+                    {leftovers.length} {leftovers.length === 1 ? 'leftover' : 'leftovers'}
                   </div>
                 )}
               </button>
@@ -938,7 +938,7 @@ export default function App() {
                   </div>
                   <ChevronRight size={14} className="detail-icon" />
                 </div>
-                <div className="overview-card-label">Arquivos Grandes</div>
+                <div className="overview-card-label">Large Files</div>
                 <div className="overview-card-value">
                   {isScanningLargeFiles ? (
                     <Loader2 size={16} className="spin detail-icon" />
@@ -951,7 +951,7 @@ export default function App() {
                 {largeFilesTotalCount !== null && (
                   <div className="overview-card-meta">
                     {largeFilesTotalCount}{' '}
-                    {largeFilesTotalCount === 1 ? 'ficheiro' : 'ficheiros'}
+                    {largeFilesTotalCount === 1 ? 'file' : 'files'}
                   </div>
                 )}
               </button>
@@ -1048,10 +1048,10 @@ export default function App() {
                 <div className="empty-state-icon">
                   <ScanSearch size={22} />
                 </div>
-                <div className="empty-state-title">Pronto para implementar</div>
+                <div className="empty-state-title">Ready to implement</div>
                 <div className="empty-state-desc">
-                  Esta vista já segue o layout nativo do macOS. O próximo passo é ligar um handler
-                  IPC no processo principal para analisar esta categoria.
+                  This view follows the native macOS layout. Connect an IPC handler in the main
+                  process to scan this category.
                 </div>
               </div>
             </>
@@ -1065,13 +1065,13 @@ export default function App() {
               </div>
 
               <div>
-                <div className="section-label">Comportamento</div>
+                <div className="section-label">Behavior</div>
                 <div className="grouped-list">
                   <div className="list-row">
                     <div>
-                      <div className="list-row-title">Mover para o Lixo em vez de apagar</div>
+                      <div className="list-row-title">Move to Trash instead of deleting</div>
                       <div className="list-row-desc">
-                        Recomendado para permitir recuperar ficheiros acidentalmente removidos.
+                        Recommended so accidentally removed files can be restored.
                       </div>
                     </div>
                     <button
@@ -1085,9 +1085,9 @@ export default function App() {
 
                   <div className="list-row">
                     <div>
-                      <div className="list-row-title">Incluir pasta Transferências</div>
+                      <div className="list-row-title">Include Downloads folder</div>
                       <div className="list-row-desc">
-                        Pesquisar ficheiros grandes em ~/Downloads durante a análise.
+                        Search ~/Downloads for large files during scanning.
                       </div>
                     </div>
                     <button
@@ -1102,16 +1102,16 @@ export default function App() {
               </div>
 
               <div>
-                <div className="section-label">Aparência</div>
+                <div className="section-label">Appearance</div>
                 <div className="grouped-list">
                   <div className="list-row">
                     <div>
-                      <div className="list-row-title">Tema do sistema</div>
+                      <div className="list-row-title">System theme</div>
                       <div className="list-row-desc">
-                        Segue automaticamente as Definições do Sistema do macOS.
+                        Automatically follows macOS System Settings.
                       </div>
                     </div>
-                    <span className="badge">{isDark ? 'Escuro' : 'Claro'}</span>
+                    <span className="badge">{isDark ? 'Dark' : 'Light'}</span>
                   </div>
                 </div>
               </div>

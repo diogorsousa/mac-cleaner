@@ -243,9 +243,9 @@ export function getCachedFullDiskScan(): FullDiskScanResult | null {
 export function getQuickDiskRoots(): { label: string; path: string }[] {
   const homeDir = os.homedir()
   return [
-    { label: 'Disco (/)', path: '/' },
-    { label: 'Pasta Pessoal', path: homeDir },
-    { label: 'Aplicações', path: '/Applications' },
+    { label: 'Disk (/)', path: '/' },
+    { label: 'Home Folder', path: homeDir },
+    { label: 'Applications', path: '/Applications' },
     { label: 'Library', path: path.join(homeDir, 'Library') }
   ]
 }

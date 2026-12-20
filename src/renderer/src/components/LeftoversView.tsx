@@ -92,9 +92,9 @@ export default function LeftoversView({
         <div className="empty-state-icon">
           <Loader2 size={22} className="spin" />
         </div>
-        <div className="empty-state-title">A procurar restos em ~/Library…</div>
+        <div className="empty-state-title">Scanning ~/Library for leftovers…</div>
         <div className="empty-state-desc">
-          A comparar pastas de utilizador com as aplicações atualmente instaladas no Mac.
+          Comparing user folders against applications currently installed on your Mac.
         </div>
       </div>
     )
@@ -106,10 +106,10 @@ export default function LeftoversView({
         <div className="empty-state-icon">
           <PackageX size={22} />
         </div>
-        <div className="empty-state-title">Não foi possível concluir a análise</div>
+        <div className="empty-state-title">Could not complete the scan</div>
         <div className="empty-state-desc">{error}</div>
         <button type="button" className="btn btn-primary" onClick={onScan}>
-          Tentar novamente
+          Try Again
         </button>
       </div>
     )
@@ -121,14 +121,14 @@ export default function LeftoversView({
         <div className="empty-state-icon">
           <PackageX size={22} />
         </div>
-        <div className="empty-state-title">Detetar restos de aplicações</div>
+        <div className="empty-state-title">Detect app leftovers</div>
         <div className="empty-state-desc">
-          Quando remove aplicações movendo-as para o Lixo, ficam restos em <code>~/Library</code>.
-          Esta análise ignora ficheiros da Apple e de apps atualmente instaladas.
+          When apps are moved to the Trash, leftover files can remain in <code>~/Library</code>.
+          This scan skips Apple system files and currently installed apps.
         </div>
         <button type="button" className="btn btn-primary" onClick={onScan}>
           <ScanSearch size={14} strokeWidth={2} />
-          Analisar Restos
+          Scan Leftovers
         </button>
       </div>
     )
@@ -146,18 +146,18 @@ export default function LeftoversView({
       {sortedGroups.length > 0 && (
         <div className="leftovers-controls">
           <button type="button" className="btn" onClick={toggleAll}>
-            {allSelected ? 'Desmarcar Todos' : 'Selecionar Todos'}
+            {allSelected ? 'Deselect All' : 'Select All'}
           </button>
 
           <label className="sort-control">
             <select
               className="macos-select"
               value={sortMode}
-              aria-label="Ordenar restos"
+              aria-label="Sort leftovers"
               onChange={(e) => setSortMode(e.target.value as SortMode)}
             >
-              <option value="size">Ordenar por Tamanho</option>
-              <option value="name">Ordenar por Nome</option>
+              <option value="size">Sort by Size</option>
+              <option value="name">Sort by Name</option>
             </select>
           </label>
         </div>
@@ -166,7 +166,7 @@ export default function LeftoversView({
       <div className="grouped-list">
         {sortedGroups.length === 0 ? (
           <div className="list-empty">
-            Nenhum resto de aplicação detetado em ~/Library. O seu Mac está limpo!
+            No leftover app files detected in ~/Library. Your Mac is clean!
           </div>
         ) : (
           sortedGroups.map((group) => {
@@ -182,7 +182,7 @@ export default function LeftoversView({
                   <label
                     className="checkbox-wrap"
                     onClick={(e) => e.stopPropagation()}
-                    aria-label={`Selecionar ${group.id}`}
+                    aria-label={`Select ${group.id}`}
                   >
                     <input
                       type="checkbox"
@@ -208,7 +208,7 @@ export default function LeftoversView({
                         <div className="app-row-title">{group.id}</div>
                         <div className="app-row-sub">
                           {group.entries.length}{' '}
-                          {group.entries.length === 1 ? 'item' : 'itens'} em Library
+                          {group.entries.length === 1 ? 'item' : 'items'} in Library
                         </div>
                       </div>
                     </div>
@@ -231,7 +231,7 @@ export default function LeftoversView({
                             type="checkbox"
                             className="macos-checkbox"
                             checked={selectedPaths.has(entry.path)}
-                            aria-label={`Selecionar ${entry.name}`}
+                            aria-label={`Select ${entry.name}`}
                             onChange={() => toggleEntry(entry.path)}
                           />
                           {entry.isDirectory ? (
@@ -249,7 +249,7 @@ export default function LeftoversView({
                           <button
                             type="button"
                             className="icon-btn"
-                            title="Abrir pasta no Finder"
+                            title="Open folder in Finder"
                             onClick={() => window.api.openFolder(entry.path)}
                           >
                             <FolderOpen size={13} />

@@ -118,9 +118,9 @@ export default function SystemJunkView({
         <div className="empty-state-icon">
           <Loader2 size={22} className="spin" />
         </div>
-        <div className="empty-state-title">A analisar lixo do sistema…</div>
+        <div className="empty-state-title">Scanning system junk…</div>
         <div className="empty-state-desc">
-          A verificar caches, registos, espaço purgável, capturas de ecrã e downloads.
+          Checking caches, logs, purgeable space, screenshots, and Downloads.
         </div>
       </div>
     )
@@ -132,10 +132,10 @@ export default function SystemJunkView({
         <div className="empty-state-icon">
           <Trash2 size={22} />
         </div>
-        <div className="empty-state-title">Não foi possível concluir a análise</div>
+        <div className="empty-state-title">Could not complete the scan</div>
         <div className="empty-state-desc">{error}</div>
         <button type="button" className="btn btn-primary" onClick={onScan}>
-          Tentar novamente
+          Try Again
         </button>
       </div>
     )
@@ -147,14 +147,14 @@ export default function SystemJunkView({
         <div className="empty-state-icon">
           <Trash2 size={22} />
         </div>
-        <div className="empty-state-title">Analisar lixo do sistema</div>
+        <div className="empty-state-title">Scan system junk</div>
         <div className="empty-state-desc">
-          Encontra caches de utilizador e navegadores, registos, capturas de ecrã, downloads e
-          espaço purgável do macOS.
+          Finds user and browser caches, logs, screenshots &amp; recordings, Downloads, and macOS
+          purgeable space.
         </div>
         <button type="button" className="btn btn-primary" onClick={onScan}>
           <ScanSearch size={14} strokeWidth={2} />
-          Analisar Lixo
+          Scan Junk
         </button>
       </div>
     )
@@ -163,7 +163,7 @@ export default function SystemJunkView({
   return (
     <>
       <div className="junk-summary">
-        <span className="junk-summary-label">Encontrou Lixo</span>
+        <span className="junk-summary-label">Junk Found</span>
         <span className="junk-summary-value">{formatBytes(totalBytes)}</span>
       </div>
 
@@ -177,7 +177,7 @@ export default function SystemJunkView({
       <div className="leftovers-controls">
         {deletablePaths.length > 0 ? (
           <button type="button" className="btn" onClick={toggleAll}>
-            {allSelected ? 'Desmarcar Todos' : 'Selecionar Todos'}
+            {allSelected ? 'Deselect All' : 'Select All'}
           </button>
         ) : (
           <span />
@@ -187,11 +187,11 @@ export default function SystemJunkView({
           <select
             className="macos-select"
             value={sortMode}
-            aria-label="Ordenar lixo do sistema"
+            aria-label="Sort system junk"
             onChange={(e) => setSortMode(e.target.value as SortMode)}
           >
-            <option value="size">Ordenar por Tamanho</option>
-            <option value="name">Ordenar por Nome</option>
+            <option value="size">Sort by Size</option>
+            <option value="name">Sort by Name</option>
           </select>
         </label>
       </div>
@@ -214,7 +214,7 @@ export default function SystemJunkView({
                 <label
                   className="checkbox-wrap"
                   onClick={(e) => e.stopPropagation()}
-                  aria-label={`Selecionar ${group.label}`}
+                  aria-label={`Select ${group.label}`}
                   title={group.note}
                 >
                   <input
@@ -270,7 +270,7 @@ export default function SystemJunkView({
                           className="macos-checkbox"
                           checked={selectedPaths.has(entry.path)}
                           disabled={!entry.deletable}
-                          aria-label={`Selecionar ${entry.name}`}
+                          aria-label={`Select ${entry.name}`}
                           onChange={() => toggleEntry(entry.path)}
                         />
                         {entry.isDirectory ? (
@@ -287,7 +287,7 @@ export default function SystemJunkView({
                         <button
                           type="button"
                           className="icon-btn"
-                          title={entry.isDirectory ? 'Abrir pasta no Finder' : 'Mostrar no Finder'}
+                          title={entry.isDirectory ? 'Open folder in Finder' : 'Reveal in Finder'}
                           onClick={() =>
                             entry.isDirectory
                               ? window.api.openFolder(entry.path)

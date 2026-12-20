@@ -239,52 +239,52 @@ export async function scanSystemJunk(): Promise<JunkCategoryGroup[]> {
   const groups: JunkCategoryGroup[] = [
     {
       id: 'user-caches',
-      label: 'Ficheiros de Cache do Utilizador',
+      label: 'User Cache Files',
       totalSizeBytes: sumBytes(userCaches),
       deletable: true,
       entries: userCaches
     },
     {
       id: 'purgeable',
-      label: 'Espaço Purgável',
+      label: 'Purgeable Space',
       totalSizeBytes: purgeableBytes,
       deletable: false,
-      note: 'Gerido automaticamente pelo macOS',
+      note: 'Managed automatically by macOS',
       entries: []
     },
     {
       id: 'system-caches',
-      label: 'Ficheiros de Cache do Sistema',
+      label: 'System Cache Files',
       totalSizeBytes: sumBytes(systemCaches),
       deletable: false,
-      note: 'Requer permissões de sistema',
+      note: 'Requires system permissions',
       entries: systemCaches
     },
     {
       id: 'system-logs',
-      label: 'Ficheiros de Registo do Sistema',
+      label: 'System Log Files',
       totalSizeBytes: sumBytes(systemLogs),
       deletable: false,
-      note: 'Requer permissões de sistema',
+      note: 'Requires system permissions',
       entries: systemLogs
     },
     {
       id: 'browser-caches',
-      label: 'Cache do Navegador',
+      label: 'Browser Cache',
       totalSizeBytes: sumBytes(browserResult.entries),
       deletable: true,
       entries: browserResult.entries
     },
     {
       id: 'user-logs',
-      label: 'Ficheiros de Registo de Utilizador',
+      label: 'User Log Files',
       totalSizeBytes: sumBytes(userLogs),
       deletable: true,
       entries: userLogs
     },
     {
       id: 'screenshots',
-      label: 'Arquivos de Captura de Tela',
+      label: 'Screenshots & Recordings',
       totalSizeBytes: sumBytes(screenshots),
       deletable: true,
       entries: screenshots

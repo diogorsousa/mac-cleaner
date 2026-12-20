@@ -9,13 +9,13 @@ import os from 'os'
 import path from 'path'
 
 export type LargeFileType =
-  | 'Vídeos'
-  | 'Imagens'
-  | 'Áudio'
-  | 'Arquivos'
-  | 'Instaladores'
-  | 'Documentos'
-  | 'Outros'
+  | 'Videos'
+  | 'Images'
+  | 'Audio'
+  | 'Archives'
+  | 'Installers'
+  | 'Documents'
+  | 'Other'
 
 export interface LargeFileItem {
   name: string
@@ -70,84 +70,84 @@ const SKIP_DIR_NAMES = new Set([
 const SKIP_PACKAGE_EXTS = ['.app', '.photoslibrary', '.photolibrary', '.xcodeproj', '.xcworkspace', '.bundle', '.framework']
 
 const EXT_TO_TYPE: Record<string, LargeFileType> = {
-  // Vídeos
-  '.mp4': 'Vídeos',
-  '.mov': 'Vídeos',
-  '.mkv': 'Vídeos',
-  '.avi': 'Vídeos',
-  '.webm': 'Vídeos',
-  '.m4v': 'Vídeos',
-  '.wmv': 'Vídeos',
-  '.flv': 'Vídeos',
-  '.mpg': 'Vídeos',
-  '.mpeg': 'Vídeos',
-  // Imagens
-  '.jpg': 'Imagens',
-  '.jpeg': 'Imagens',
-  '.png': 'Imagens',
-  '.gif': 'Imagens',
-  '.webp': 'Imagens',
-  '.heic': 'Imagens',
-  '.heif': 'Imagens',
-  '.tiff': 'Imagens',
-  '.tif': 'Imagens',
-  '.bmp': 'Imagens',
-  '.raw': 'Imagens',
-  '.cr2': 'Imagens',
-  '.nef': 'Imagens',
-  '.arw': 'Imagens',
-  '.dng': 'Imagens',
-  '.psd': 'Imagens',
-  '.ai': 'Imagens',
-  '.svg': 'Imagens',
-  // Áudio
-  '.mp3': 'Áudio',
-  '.wav': 'Áudio',
-  '.flac': 'Áudio',
-  '.aac': 'Áudio',
-  '.m4a': 'Áudio',
-  '.ogg': 'Áudio',
-  '.aiff': 'Áudio',
-  '.aif': 'Áudio',
-  '.wma': 'Áudio',
-  // Arquivos (compactados)
-  '.zip': 'Arquivos',
-  '.rar': 'Arquivos',
-  '.7z': 'Arquivos',
-  '.tar': 'Arquivos',
-  '.gz': 'Arquivos',
-  '.bz2': 'Arquivos',
-  '.xz': 'Arquivos',
-  '.tgz': 'Arquivos',
-  '.zst': 'Arquivos',
-  // Instaladores e imagens de disco
-  '.dmg': 'Instaladores',
-  '.pkg': 'Instaladores',
-  '.iso': 'Instaladores',
-  '.img': 'Instaladores',
-  '.xip': 'Instaladores',
-  '.ipsw': 'Instaladores',
-  // Documentos
-  '.pdf': 'Documentos',
-  '.doc': 'Documentos',
-  '.docx': 'Documentos',
-  '.xls': 'Documentos',
-  '.xlsx': 'Documentos',
-  '.ppt': 'Documentos',
-  '.pptx': 'Documentos',
-  '.pages': 'Documentos',
-  '.numbers': 'Documentos',
-  '.key': 'Documentos',
-  '.csv': 'Documentos',
-  '.txt': 'Documentos',
-  '.md': 'Documentos',
-  '.rtf': 'Documentos',
-  '.epub': 'Documentos'
+  // Videos
+  '.mp4': 'Videos',
+  '.mov': 'Videos',
+  '.mkv': 'Videos',
+  '.avi': 'Videos',
+  '.webm': 'Videos',
+  '.m4v': 'Videos',
+  '.wmv': 'Videos',
+  '.flv': 'Videos',
+  '.mpg': 'Videos',
+  '.mpeg': 'Videos',
+  // Images
+  '.jpg': 'Images',
+  '.jpeg': 'Images',
+  '.png': 'Images',
+  '.gif': 'Images',
+  '.webp': 'Images',
+  '.heic': 'Images',
+  '.heif': 'Images',
+  '.tiff': 'Images',
+  '.tif': 'Images',
+  '.bmp': 'Images',
+  '.raw': 'Images',
+  '.cr2': 'Images',
+  '.nef': 'Images',
+  '.arw': 'Images',
+  '.dng': 'Images',
+  '.psd': 'Images',
+  '.ai': 'Images',
+  '.svg': 'Images',
+  // Audio
+  '.mp3': 'Audio',
+  '.wav': 'Audio',
+  '.flac': 'Audio',
+  '.aac': 'Audio',
+  '.m4a': 'Audio',
+  '.ogg': 'Audio',
+  '.aiff': 'Audio',
+  '.aif': 'Audio',
+  '.wma': 'Audio',
+  // Archives
+  '.zip': 'Archives',
+  '.rar': 'Archives',
+  '.7z': 'Archives',
+  '.tar': 'Archives',
+  '.gz': 'Archives',
+  '.bz2': 'Archives',
+  '.xz': 'Archives',
+  '.tgz': 'Archives',
+  '.zst': 'Archives',
+  // Installers & disk images
+  '.dmg': 'Installers',
+  '.pkg': 'Installers',
+  '.iso': 'Installers',
+  '.img': 'Installers',
+  '.xip': 'Installers',
+  '.ipsw': 'Installers',
+  // Documents
+  '.pdf': 'Documents',
+  '.doc': 'Documents',
+  '.docx': 'Documents',
+  '.xls': 'Documents',
+  '.xlsx': 'Documents',
+  '.ppt': 'Documents',
+  '.pptx': 'Documents',
+  '.pages': 'Documents',
+  '.numbers': 'Documents',
+  '.key': 'Documents',
+  '.csv': 'Documents',
+  '.txt': 'Documents',
+  '.md': 'Documents',
+  '.rtf': 'Documents',
+  '.epub': 'Documents'
 }
 
 function classifyFile(fileName: string): LargeFileType {
   const ext = path.extname(fileName).toLowerCase()
-  return EXT_TO_TYPE[ext] ?? 'Outros'
+  return EXT_TO_TYPE[ext] ?? 'Other'
 }
 
 function toDisplayPath(fullPath: string, homeDir: string): string {
